@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d">
+  <title id="t">PollPoint architecture</title>
+  <desc id="d">Browsers talk to the Next.js app on Vercel. Server components, server actions and the import route call Supabase Auth and PostgreSQL through user-scoped clients, where row-level security and guarded RPCs enforce access and award points in an append-only ledger. Document imports send extracted text to Gemini and save a draft that needs review.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8f2"/><stop offset="1" stop-color="#eef2e4"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#205743"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Manrope, Helvetica, Arial, sans-serif; fill: #192b25; }
+      .h { font-size: 19px; font-weight: 800; }
+      .s { font-size: 13.5px; fill: #53645b; }
+      .k { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; fill: #205743; }
+      .flow { stroke: #205743; stroke-width: 2.4; fill: none; stroke-dasharray: 7 7; animation: dash 1.2s linear infinite; }
+      .flow.lime { stroke: #7aa22c; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+      .pkt { animation: hop 3s ease-in-out infinite; }
+      @keyframes hop { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+      @media (prefers-reduced-motion: reduce) { .flow, .pkt { animation: none } }
+    </style>
+  </defs>
+  <rect width="1200" height="520" rx="26" fill="url(#bg)"/>
+
+  <!-- Browser -->
+  <g>
+    <rect x="40" y="170" width="220" height="180" rx="20" fill="#fff" stroke="#d6dccb"/>
+    <text x="64" y="206" class="k">CLIENT</text>
+    <text x="64" y="236" class="h">Browser</text>
+    <text x="64" y="264" class="s">Participants: dashboard,</text>
+    <text x="64" y="284" class="s">survey runner, history</text>
+    <text x="64" y="310" class="s">Admins: builder, push,</text>
+    <text x="64" y="330" class="s">roster, responses</text>
+  </g>
+
+  <!-- Next.js -->
+  <g>
+    <rect x="340" y="90" width="380" height="340" rx="22" fill="#205743"/>
+    <text x="368" y="128" class="k" style="fill:#d8f477">VERCEL · FLUID COMPUTE</text>
+    <text x="368" y="160" class="h" style="fill:#fff;font-size:22px">Next.js 16 App Router</text>
+    <g font-size="14">
+      <rect x="368" y="184" width="324" height="46" rx="12" fill="#ffffff14"/>
+      <text x="386" y="212" style="fill:#fff;font-weight:700">Proxy</text><text x="450" y="212" style="fill:#ffffffb3">refreshes the Supabase session</text>
+      <rect x="368" y="240" width="324" height="46" rx="12" fill="#ffffff14"/>
+      <text x="386" y="268" style="fill:#fff;font-weight:700">Server components</text><text x="532" y="268" style="fill:#ffffffb3">+ route guards</text>
+      <rect x="368" y="296" width="324" height="46" rx="12" fill="#ffffff14"/>
+      <text x="386" y="324" style="fill:#fff;font-weight:700">Server actions</text><text x="508" y="324" style="fill:#ffffffb3">Zod-validated input</text>
+      <rect x="368" y="352" width="324" height="46" rx="12" fill="#d8f47726" stroke="#d8f47766"/>
+      <text x="386" y="380" style="fill:#d8f477;font-weight:700">Import route</text><text x="494" y="380" style="fill:#ffffffb3">TXT · DOCX · PDF, 120 s</text>
+    </g>
+  </g>
+
+  <!-- Supabase -->
+  <g>
+    <rect x="800" y="40" width="360" height="300" rx="22" fill="#fff" stroke="#d6dccb"/>
+    <text x="826" y="76" class="k">SUPABASE</text>
+    <text x="826" y="106" class="h">Auth + PostgreSQL</text>
+    <g font-size="14">
+      <circle cx="834" cy="138" r="5" fill="#205743"/><text x="848" y="143" class="s">Email/password with confirmation</text>
+      <circle cx="834" cy="168" r="5" fill="#205743"/><text x="848" y="173" class="s">Row-level security on every table</text>
+      <circle cx="834" cy="198" r="5" fill="#205743"/><text x="848" y="203" class="s">Guarded RPCs: submit, approve, push</text>
+      <circle cx="834" cy="228" r="5" fill="#205743"/><text x="848" y="233" class="s">Frozen, approved survey versions</text>
+    </g>
+    <rect x="826" y="256" width="308" height="60" rx="14" fill="#d8f47755"/>
+    <text x="846" y="282" style="font-size:15px;font-weight:800;fill:#205743">Append-only points ledger</text>
+    <text x="846" y="302" class="s">One award per submission, atomic</text>
+  </g>
+
+  <!-- Gemini -->
+  <g>
+    <rect x="800" y="370" width="360" height="110" rx="22" fill="#fff" stroke="#d6dccb"/>
+    <text x="826" y="404" class="k">GOOGLE</text>
+    <text x="826" y="432" class="h">Gemini (server-only key)</text>
+    <text x="826" y="458" class="s">Returns a schema-checked draft → needs_review</text>
+  </g>
+
+  <!-- Flows -->
+  <path class="flow" d="M262 236 H336" marker-end="url(#arrow)"/>
+  <path class="flow" d="M336 290 H262" marker-end="url(#arrow)"/>
+  <text x="270" y="226" class="s" style="font-size:12px">HTTPS</text>
+  <path class="flow" d="M722 200 C760 200 760 160 796 160" marker-end="url(#arrow)"/>
+  <path class="flow" d="M722 320 C770 320 760 240 796 240" marker-end="url(#arrow)"/>
+  <text x="728" y="150" class="s" style="font-size:12px">user-scoped</text>
+  <text x="728" y="166" class="s" style="font-size:12px">client</text>
+  <path class="flow lime" d="M722 380 C760 380 760 420 796 420" marker-end="url(#arrow)"/>
+  <text x="730" y="446" class="s" style="font-size:12px">extracted text</text>
+  <circle class="pkt" cx="300" cy="236" r="5" fill="#b9e04a"/>
+  <circle class="pkt" cx="760" cy="180" r="5" fill="#b9e04a" style="animation-delay:1s"/>
+  <circle class="pkt" cx="760" cy="400" r="5" fill="#b9e04a" style="animation-delay:2s"/>
+</svg>

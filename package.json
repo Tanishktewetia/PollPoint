@@ -17,7 +17,8 @@
     "db:types": "node scripts/generate-database-types.mjs",
     "db:check": "node scripts/check-supabase.mjs",
     "db:push": "supabase db push",
-    "admin:bootstrap": "node scripts/bootstrap-admin.mjs"
+    "admin:bootstrap": "node scripts/bootstrap-admin.mjs",
+    "demo": "node scripts/demo.mjs"
   },
   "engines": {
     "node": ">=22.18.0"

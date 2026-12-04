@@ -1,7 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardList, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ClipboardList,
+  Coins,
+  MessageCircle,
+} from "lucide-react";
 import { requireParticipant } from "@/lib/auth/guards";
 import { availableSurveys } from "@/lib/data/surveys";
+import { participantHistory } from "@/lib/data/history";
+import { formatPoints } from "@/lib/survey/history";
 
 export const metadata = { title: "Dashboard" };
 
@@ -16,7 +24,11 @@ export default async function DashboardPage({
     10000,
     Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1),
   );
-  const { cards, hasMore } = await availableSurveys(page);
+  const [{ cards, hasMore }, history] = await Promise.all([
+    availableSurveys(page),
+    participantHistory(1),
+  ]);
+  const latest = history.entries[0];
   return (
     <>
       {params.notice === "admin-only" && (
@@ -38,6 +50,47 @@ export default async function DashboardPage({
           </p>
         </div>
       </div>
+      <section
+        aria-label="Your snapshot"
+        className="mb-8 grid grid-cols-2 gap-3 sm:mb-10 sm:grid-cols-3 sm:gap-4"
+      >
+        <Link
+          href="/history"
+          className="hero-panel stat-tile rounded-2xl bg-brand p-4 text-white sm:p-5 transition hover:-translate-y-0.5"
+        >
+          <span className="flex items-center gap-2 text-xs font-bold text-lime">
+            <Coins size={16} aria-hidden="true" /> Points balance
+          </span>
+          <span className="mt-2 block text-2xl font-extrabold sm:mt-3 sm:text-3xl">
+            {formatPoints(history.totalPoints)}
+          </span>
+        </Link>
+        <div className="stat-tile rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+          <span className="flex items-center gap-2 text-xs font-bold text-muted">
+            <ClipboardList size={16} aria-hidden="true" /> Waiting for you
+          </span>
+          <span className="mt-2 block text-2xl font-extrabold sm:mt-3 sm:text-3xl">
+            {cards.length}
+            {hasMore ? "+" : ""}
+            <span className="ml-1.5 text-sm font-semibold text-muted">
+              {cards.length === 1 ? "survey" : "surveys"}
+            </span>
+          </span>
+        </div>
+        <div className="stat-tile hidden rounded-2xl border border-stone-200 bg-white p-5 sm:block">
+          <span className="flex items-center gap-2 text-xs font-bold text-muted">
+            <CheckCircle2 size={16} aria-hidden="true" /> Last completed
+          </span>
+          <span className="mt-3 block truncate text-base font-bold">
+            {latest ? latest.title : "Nothing yet"}
+          </span>
+          <span className="mt-1 block text-xs text-muted">
+            {latest
+              ? `+${latest.points} points`
+              : "Your first one starts below"}
+          </span>
+        </div>
+      </section>
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-xl font-bold">Surveys for you</h2>
         <span className="text-xs text-muted">Page {page}</span>

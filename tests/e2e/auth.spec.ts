@@ -86,3 +86,16 @@ test("auth screens pass accessibility, keyboard and reduced-motion checks", asyn
       .evaluate((e) => getComputedStyle(e).transitionDuration),
   ).toBe("0s");
 });
+
+test("signed-out landing page passes accessibility checks and links to auth", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Ask better questions/ }),
+  ).toBeVisible();
+  await auditScreen(page, "landing");
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
+});
