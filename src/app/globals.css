@@ -134,6 +134,48 @@ summary {
   cursor: pointer;
 }
 
+.reveal {
+  animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.reveal-delay {
+  animation-delay: 0.15s;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.float-slow {
+  animation: float 6s ease-in-out infinite alternate;
+}
+.float-slower {
+  animation: float 8s ease-in-out 1s infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+.progress-fill {
+  animation: progress 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+}
+@keyframes progress {
+  from {
+    width: 0;
+  }
+}
+.stat-tile {
+  box-shadow: 0 8px 30px -24px #20574388;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

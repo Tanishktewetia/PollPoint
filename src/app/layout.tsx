@@ -9,6 +9,16 @@ export const metadata: Metadata = {
   },
   description:
     "Share your perspective, take surveys, and earn points with PollPoint.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://pollpoint.vercel.app",
+  ),
+  openGraph: {
+    title: "PollPoint — Ask better questions. Reward every answer.",
+    description:
+      "Build, approve and send surveys, draft them from documents with Gemini, and reward every completion from an append-only points ledger.",
+    siteName: "PollPoint",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

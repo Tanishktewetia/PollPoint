@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">PollPoint</title>
+  <desc id="d">Animated banner: survey results bars grow, a participant earns 100 points, and the PollPoint tagline types out.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#153e2e"/>
+      <stop offset=".55" stop-color="#205743"/>
+      <stop offset="1" stop-color="#1a4a38"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#d8f477" stop-opacity=".22"/><stop offset="1" stop-color="#d8f477" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2"><stop offset="0" stop-color="#5fd3a4" stop-opacity=".25"/><stop offset="1" stop-color="#5fd3a4" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d8f477" fill-opacity=".07"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath>
+    <clipPath id="type"><rect x="72" y="214" width="0" height="44">
+      <animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;660;660;0;0" keyTimes="0;.22;.84;.94;1"/>
+    </rect></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Manrope, Helvetica, Arial, sans-serif; }
+      .float { animation: drift 14s ease-in-out infinite alternate; }
+      .float2 { animation: drift2 18s ease-in-out infinite alternate; }
+      @keyframes drift { from { transform: translate(0,0) } to { transform: translate(80px,40px) } }
+      @keyframes drift2 { from { transform: translate(0,0) } to { transform: translate(-100px,-30px) } }
+      .rise { opacity: 0; animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+      .bar { transform-box: fill-box; transform-origin: left center; animation: grow 10s cubic-bezier(.2,.7,.2,1) infinite; }
+      @keyframes grow { 0%,6% { transform: scaleX(0) } 22%,86% { transform: scaleX(1) } 96%,100% { transform: scaleX(0) } }
+      .pick { animation: pick 10s ease infinite; opacity: 0 }
+      @keyframes pick { 0%,8% { opacity: 0 } 12%,88% { opacity: 1 } 94%,100% { opacity: 0 } }
+      .pop { transform-box: fill-box; transform-origin: center; animation: pop 10s cubic-bezier(.2,1.4,.4,1) infinite; opacity: 0 }
+      @keyframes pop { 0%,30% { opacity: 0; transform: scale(.6) translateY(14px) } 36%,84% { opacity: 1; transform: none } 92%,100% { opacity: 0; transform: translateY(-10px) } }
+      .caret { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0 } }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { transform: scale(1); opacity: .9 } 50% { transform: scale(1.35); opacity: 0 } }
+      @media (prefers-reduced-motion: reduce) {
+        .float,.float2,.bar,.pick,.pop,.caret,.pulse,.rise { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#bg)"/>
+    <rect width="1280" height="440" fill="url(#dots)"/>
+    <circle class="float" cx="1040" cy="80" r="260" fill="url(#glow)"/>
+    <circle class="float2" cx="220" cy="420" r="240" fill="url(#glow2)"/>
+    <circle cx="1220" cy="470" r="170" fill="none" stroke="#d8f477" stroke-opacity=".08" stroke-width="44"/>
+
+    <!-- Logo + name -->
+    <g class="rise" style="animation-delay:.05s">
+      <rect x="72" y="70" width="64" height="64" rx="18" fill="#d8f477"/>
+      <path d="M89 120V103h8v17zm13.5 0V84h8v36zm13.5 0V94h8v26z" fill="#205743"/>
+      <text x="156" y="118" font-size="52" font-weight="800" fill="#fff" letter-spacing="-1.5">PollPoint<tspan fill="#d8f477">.</tspan></text>
+    </g>
+    <text class="rise" style="animation-delay:.2s" x="74" y="182" font-size="21" fill="#ffffffcc">Surveys, rewards and AI drafting, with fairness enforced by the database.</text>
+
+    <!-- Typed tagline -->
+    <g clip-path="url(#type)">
+      <text x="74" y="248" font-size="31" font-weight="800" fill="#d8f477">Ask better questions. Reward every answer.</text>
+    </g>
+    <rect class="caret" x="548" y="222" width="3" height="32" fill="#d8f477" opacity=".9">
+      <animate attributeName="x" dur="10s" repeatCount="indefinite" values="74;726;726;74;74" keyTimes="0;.22;.84;.94;1"/>
+    </rect>
+
+    <!-- Chips -->
+    <g class="rise" style="animation-delay:.45s" font-size="15" font-weight="700">
+      <rect x="72" y="296" width="120" height="36" rx="18" fill="#ffffff14" stroke="#ffffff30"/><text x="132" y="319" text-anchor="middle" fill="#fff">Next.js 16</text>
+      <rect x="202" y="296" width="112" height="36" rx="18" fill="#ffffff14" stroke="#ffffff30"/><text x="258" y="319" text-anchor="middle" fill="#fff">Supabase</text>
+      <rect x="324" y="296" width="150" height="36" rx="18" fill="#ffffff14" stroke="#ffffff30"/><text x="399" y="319" text-anchor="middle" fill="#fff">Postgres + RLS</text>
+      <rect x="484" y="296" width="100" height="36" rx="18" fill="#ffffff14" stroke="#ffffff30"/><text x="534" y="319" text-anchor="middle" fill="#fff">Gemini</text>
+    </g>
+    <g class="rise" style="animation-delay:.6s">
+      <circle cx="82" cy="372" r="6" fill="#d8f477"/>
+      <circle class="pulse" cx="82" cy="372" r="6" fill="#d8f477"/>
+      <text x="98" y="377" font-size="15" fill="#ffffffb3">Live at pollpoint.vercel.app</text>
+    </g>
+
+    <!-- Survey card -->
+    <g transform="translate(770 36) rotate(1.5)">
+      <rect x="0" y="0" width="430" height="300" rx="26" fill="#fff"/>
+      <text x="30" y="44" font-size="14" font-weight="700" fill="#53645b">Everyday life, your way</text>
+      <text x="400" y="44" text-anchor="end" font-size="14" font-weight="700" fill="#53645b">Results</text>
+      <text x="30" y="84" font-size="21" font-weight="800" fill="#192b25">How often do you shop online?</text>
+      <g font-size="15" font-weight="700" fill="#192b25">
+        <text x="30" y="126">Weekly</text>
+        <rect x="30" y="134" width="370" height="12" rx="6" fill="#eef1e8"/>
+        <rect class="bar" x="30" y="134" width="244" height="12" rx="6" fill="#205743"/>
+        <text x="400" y="126" text-anchor="end" fill="#205743">48%</text>
+
+        <text x="30" y="172">Monthly</text>
+        <rect x="30" y="180" width="370" height="12" rx="6" fill="#eef1e8"/>
+        <rect class="bar" x="30" y="180" width="148" height="12" rx="6" fill="#5c8f5f" style="animation-delay:.2s"/>
+        <text x="400" y="172" text-anchor="end" fill="#53645b">29%</text>
+
+        <text x="30" y="218">Occasionally</text>
+        <rect x="30" y="226" width="370" height="12" rx="6" fill="#eef1e8"/>
+        <rect class="bar" x="30" y="226" width="90" height="12" rx="6" fill="#a7c86a" style="animation-delay:.4s"/>
+        <text x="400" y="218" text-anchor="end" fill="#53645b">17%</text>
+
+        <text x="30" y="264">Rarely</text>
+        <rect x="30" y="272" width="370" height="12" rx="6" fill="#eef1e8"/>
+        <rect class="bar" x="30" y="272" width="30" height="12" rx="6" fill="#f9c6b7" style="animation-delay:.6s"/>
+        <text x="400" y="264" text-anchor="end" fill="#53645b">6%</text>
+      </g>
+    </g>
+
+    <!-- Reward pop -->
+    <g class="pop">
+      <rect x="1010" y="370" width="190" height="52" rx="26" fill="#d8f477"/>
+      <circle cx="1040" cy="396" r="11" fill="none" stroke="#205743" stroke-width="2.6"/>
+      <path d="M1035 396l4 4 7-8" fill="none" stroke="#205743" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1060" y="403" font-size="20" font-weight="800" fill="#205743">+100 points</text>
+    </g>
+    <g class="pop" style="animation-delay:.25s">
+      <rect x="620" y="352" width="140" height="66" rx="18" fill="#fff" stroke="#ffffff55"/>
+      <text x="638" y="376" font-size="12" font-weight="800" fill="#53645b" letter-spacing="1">BALANCE</text>
+      <text x="638" y="405" font-size="26" font-weight="800" fill="#205743">1,340</text>
+    </g>
+  </g>
+</svg>
